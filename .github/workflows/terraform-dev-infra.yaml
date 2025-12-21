@@ -14,11 +14,17 @@ defaults:
 jobs:
   terraform_initplanvalidate:
     name: terraform init plan
-    runs-on: ubuntu-latest   # ✅ GitHub-hosted runner
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      # ✅ Terraform install step (MANDATORY for GitHub-hosted runner)
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.6.6   # recommended (optional)
 
       - name: Azure Login
         uses: azure/login@v2
@@ -31,7 +37,7 @@ jobs:
         run: terraform init
 
       - name: Terraform Format
-        run: terraform fmt
+        run: terraform fmt -check
 
       - name: Terraform Validate
         run: terraform validate
